@@ -1,6 +1,7 @@
 const fs = require('fs');
+const cron = require('node-cron');
 
-async function createAutomaticMarket() {
+async function createMarket() {
     try {
         // 1. Binance'den anlık BTC fiyatını çek
         const priceResponse = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT");
@@ -10,17 +11,24 @@ async function createAutomaticMarket() {
         
         console.log(`\n[${new Date().toLocaleTimeString()}] Anlık BTC Fiyatı: ${formattedPrice}`);
         
-        // 2. Anlık UTC saatini al ve 15 dakika ekle
+        // 2. Hedef saati bir sonraki çeyrek saate ayarla (00, 15, 30, 45)
         const now = new Date();
-        const futureTime = new Date(now.getTime() + 15 * 60 * 1000);
-        const hours = String(futureTime.getUTCHours()).padStart(2, '0');
-        const minutes = String(futureTime.getUTCMinutes()).padStart(2, '0');
-        const timeString = `${hours}:${minutes}`;
-        const day = futureTime.getUTCDate();
+        const nextQuarter = new Date(now);
+        
+        // Dakikayı bir sonraki 15'lik dilime yuvarla
+        const minutes = now.getUTCMinutes();
+        const addedMinutes = 15 - (minutes % 15);
+        nextQuarter.setUTCMinutes(minutes + addedMinutes, 0, 0);
+        
+        const hours = String(nextQuarter.getUTCHours()).padStart(2, '0');
+        const mins = String(nextQuarter.getUTCMinutes()).padStart(2, '0');
+        const timeString = `${hours}:${mins}`;
+        
+        const day = nextQuarter.getUTCDate();
         const monthNames = ["January", "February", "March", "April", "May", "June",
                            "July", "August", "September", "October", "November", "December"];
-        const month = monthNames[futureTime.getUTCMonth()];
-        const year = futureTime.getUTCFullYear();
+        const month = monthNames[nextQuarter.getUTCMonth()];
+        const year = nextQuarter.getUTCFullYear();
         const dateString = `${day} ${month} ${year}`;
         
         console.log(`Hedef Saat: ${timeString} UTC (${dateString})`);
@@ -90,13 +98,12 @@ async function createAutomaticMarket() {
     }
 }
 
-// Bot'u başlat: Hemen bir kez çalıştır
-console.log('🤖 Bot başlatılıyor...\n');
-createAutomaticMarket();
+// BOT ZAMANLAYICI: Her çeyrek saatte tam dakikasında çalışır (00, 15, 30, 45)
+cron.schedule('0,15,30,45 * * * *', () => {
+    console.log(`\n⏰ Zamanlanmış görev tetiklendi: ${new Date().toLocaleTimeString()}`);
+    createMarket();
+});
 
-// Her 15 dakikada bir otomatik çalıştır
-const ON_BES_DAKIKA = 15 * 60 * 1000; // 15 dakika = 900.000 ms
-setInterval(createAutomaticMarket, ON_BES_DAKIKA);
-
-console.log('✓ Bot çalışmaya başladı. Her 15 dakikada bir yeni piyasa otomatik olarak oluşturulacak.');
+console.log('🤖 Bot aktif: Piyasalar her çeyrek saatte (00, 15, 30, 45) otomatik açılacak.');
+console.log('⏰ Bir sonraki çalışma: En yakın çeyrek saat (00, 15, 30, 45)');
 console.log('Durdurmak için Ctrl+C tuşlarına basın.\n');
