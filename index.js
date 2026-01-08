@@ -15,6 +15,7 @@ const CONFIG = Object.freeze({
     AUTH_TOKEN: process.env.WORM_AUTH_TOKEN || 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY4NDY3NjE3LCJpYXQiOjE3Njc4NjI4MTcsImp0aSI6ImI3MmM4MzhiODk2NTQ5ZDRhNGIxNThkOGI5MDI0MDg0IiwidXNlcl9pZCI6MTMwMTB9.ef5cHfTpXllRE8GmGOWQlNNzhOzaEm8uLmT-7ahSaaasrXRWHd7nQkbR22xMuMLJ21m2odmtxG8rmHlBghL0K6TcDZ9UGYcTIURw9F-W-JiaypYcDgb07tBQDj-gIzDMevUVrfOuJo7lCWlVahH-W6veoaqzlqh2l_k-mzuJjtX7J0A4mt7fyIOPaJdqp5Gfjg2X6tMYRjN_-E-vBMY41Vo-QbOOqM7NIfkyCFBBrlNqdDE3Hdi2fnbscG7NpiO0RTi9tBaekpF8T9_QgYLoj8Pd8JXjIZk5P_x_gq2ORFktHP1RdbeXfUq5gbtWLhgWupPIy0-chFtrBl1VVVsQ3Q',
     CRON_SCHEDULE: '*/15 * * * *',
     BODY_TEMPLATE_PATH: './body.json',
+    LOGO_PATH: './assets/btc-logo.base64',
     REQUEST_TIMEOUT_MS: 10000
 });
 
@@ -153,12 +154,19 @@ async function submitMarket(bodyData) {
 
 /**
  * Reads and parses the market body template file
- * @returns {Object} Parsed template data
+ * Loads logo from separate file for cleaner organization
+ * @returns {Object} Parsed template data with logo
  * @throws {Error} If file read or parse fails
  */
 function loadBodyTemplate() {
     const rawData = fs.readFileSync(CONFIG.BODY_TEMPLATE_PATH, 'utf8');
-    return JSON.parse(rawData);
+    const template = JSON.parse(rawData);
+
+    // Load logo from separate file
+    const logo = fs.readFileSync(CONFIG.LOGO_PATH, 'utf8').trim();
+    template.logo = logo;
+
+    return template;
 }
 
 /**
