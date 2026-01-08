@@ -9,20 +9,29 @@ fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT")
     
     console.log(`Anlık BTC Fiyatı: ${formattedPrice}`);
     
+    // Anlık UTC saatini al ve 15 dakika ekle
+    const now = new Date();
+    const futureTime = new Date(now.getTime() + 15 * 60 * 1000);
+    const hours = String(futureTime.getUTCHours()).padStart(2, '0');
+    const minutes = String(futureTime.getUTCMinutes()).padStart(2, '0');
+    const timeString = `${hours}:${minutes}`;
+    
+    console.log(`Hedef Saat (15 dk sonra): ${timeString} UTC`);
+    
     // body.json'u oku
     let bodyData = JSON.parse(fs.readFileSync('./body.json', 'utf8'));
     
-    // Title ve description'daki $91,000 değerini güncel fiyatla değiştir
-    bodyData.title = bodyData.title.replace(/\$[\d,]+/g, formattedPrice);
-    bodyData.description = bodyData.description.replace(/\$91,000/g, formattedPrice);
+    // Title ve description'daki saat ve fiyatı güncelle
+    bodyData.title = bodyData.title.replace(/\d{2}:\d{2}/g, timeString).replace(/\$[\d,]+/g, formattedPrice);
+    bodyData.description = bodyData.description.replace(/\d{2}:\d{2}/g, timeString).replace(/\$91,000/g, formattedPrice);
     
     if (bodyData.markets && bodyData.markets.length > 0) {
-      bodyData.markets[0].title = bodyData.markets[0].title.replace(/\$91,000/g, formattedPrice);
-      bodyData.markets[0].description = bodyData.markets[0].description.replace(/\$91,000/g, formattedPrice);
+      bodyData.markets[0].title = bodyData.markets[0].title.replace(/\d{2}:\d{2}/g, timeString).replace(/\$91,000/g, formattedPrice);
+      bodyData.markets[0].description = bodyData.markets[0].description.replace(/\d{2}:\d{2}/g, timeString).replace(/\$91,000/g, formattedPrice);
       
       if (bodyData.markets[0].rules) {
         bodyData.markets[0].rules = bodyData.markets[0].rules.map(rule => 
-          rule.replace(/\$91,000/g, formattedPrice)
+          rule.replace(/\d{2}:\d{2}/g, timeString).replace(/\$91,000/g, formattedPrice)
         );
       }
     }
