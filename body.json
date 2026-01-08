@@ -1,13 +1,13 @@
 {
-    "title": "Will Binance BTC/USDT price be above $91500 at 11:00 UTC on January 8, 2026?",
-    "description": "Predicts whether the official BTC/USDT price on the Binance exchange will be above $91500 at 11:00 UTC on January 8, 2026. Binance will be used as the sole data source for market settlement.",
+    "title": "Will Binance BTC/USDT price be above {{price}} at {{time}} UTC on {{date}}?",
+    "description": "Predicts whether the official BTC/USDT price on the Binance exchange will be above {{price}} at {{time}} UTC on {{date}}. Binance will be used as the sole data source for market settlement.",
     "category": "crypto",
     "markets": [
         {
-            "title": "Will Binance BTC/USDT price be above $91500 at 11:00 UTC on January 8, 2026?",
-            "description": "Predicts whether the official BTC/USDT price on the Binance exchange will be above $91500 at 11:00 UTC on January 8, 2026. Binance will be used as the sole data source for market settlement.",
+            "title": "Will Binance BTC/USDT price be above {{price}} at {{time}} UTC on {{date}}?",
+            "description": "Predicts whether the official BTC/USDT price on the Binance exchange will be above {{price}} at {{time}} UTC on {{date}}. Binance will be used as the sole data source for market settlement.",
             "rules": [
-                "If the official BTC/USDT price on Binance at 11:00 UTC on January 8, 2026 is strictly greater than $91500, the market concludes 'Yes'. If the price is at or below this level it results in 'No'.",
+                "If the official BTC/USDT price on Binance at {{time}} UTC on {{date}} is strictly greater than {{price}}, the market concludes 'Yes'. If the price is at or below this level it results in 'No'.",
                 "Only data on Binance BTC/USDT parity will be taken into account in finalizing this market.",
                 "If no official price data is available on Binance on the specified date and time (due to technical malfunction, maintenance, etc.), the market results in 'No'."
             ]

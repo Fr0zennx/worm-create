@@ -19,11 +19,11 @@ const CONFIG = Object.freeze({
     REQUEST_TIMEOUT_MS: 10000
 });
 
-/** @constant {Object} Regex patterns for template replacement */
-const PATTERNS = Object.freeze({
-    TIME: /\d{2}:\d{2}/g,
-    DATE: /\d{1,2} \w+ \d{4}/g,
-    PRICE: /\$[\d,]+/g
+/** @constant {Object} Placeholder patterns for template replacement */
+const PLACEHOLDERS = Object.freeze({
+    TIME: '{{time}}',
+    DATE: '{{date}}',
+    PRICE: '{{price}}'
 });
 
 /**
@@ -61,15 +61,15 @@ function getNextQuarterTime() {
 
 /**
  * Replaces template placeholders with actual values
- * @param {string} text - Template text
+ * @param {string} text - Template text with {{placeholders}}
  * @param {{ time: string, date: string, price: string }} values - Replacement values
  * @returns {string} Processed text
  */
 function applyTemplateValues(text, { time, date, price }) {
     return text
-        .replace(PATTERNS.TIME, time)
-        .replace(PATTERNS.DATE, date)
-        .replace(PATTERNS.PRICE, price);
+        .replaceAll(PLACEHOLDERS.TIME, time)
+        .replaceAll(PLACEHOLDERS.DATE, date)
+        .replaceAll(PLACEHOLDERS.PRICE, price);
 }
 
 /**
