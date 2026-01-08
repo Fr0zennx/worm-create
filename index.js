@@ -1,5 +1,7 @@
 'use strict';
 
+require('dotenv').config();
+
 const fs = require('node:fs');
 const cron = require('node-cron');
 
@@ -12,7 +14,7 @@ const cron = require('node-cron');
 const CONFIG = Object.freeze({
     BINANCE_API_URL: 'https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT',
     WORM_API_URL: 'https://api.worm.wtf/api/market/group/',
-    AUTH_TOKEN: process.env.WORM_AUTH_TOKEN || 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY4NDY3NjE3LCJpYXQiOjE3Njc4NjI4MTcsImp0aSI6ImI3MmM4MzhiODk2NTQ5ZDRhNGIxNThkOGI5MDI0MDg0IiwidXNlcl9pZCI6MTMwMTB9.ef5cHfTpXllRE8GmGOWQlNNzhOzaEm8uLmT-7ahSaaasrXRWHd7nQkbR22xMuMLJ21m2odmtxG8rmHlBghL0K6TcDZ9UGYcTIURw9F-W-JiaypYcDgb07tBQDj-gIzDMevUVrfOuJo7lCWlVahH-W6veoaqzlqh2l_k-mzuJjtX7J0A4mt7fyIOPaJdqp5Gfjg2X6tMYRjN_-E-vBMY41Vo-QbOOqM7NIfkyCFBBrlNqdDE3Hdi2fnbscG7NpiO0RTi9tBaekpF8T9_QgYLoj8Pd8JXjIZk5P_x_gq2ORFktHP1RdbeXfUq5gbtWLhgWupPIy0-chFtrBl1VVVsQ3Q',
+    AUTH_TOKEN: process.env.WORM_AUTH_TOKEN,
     CRON_SCHEDULE: '*/15 * * * *',
     BODY_TEMPLATE_PATH: './body.json',
     LOGO_PATH: './assets/btc-logo.base64',
